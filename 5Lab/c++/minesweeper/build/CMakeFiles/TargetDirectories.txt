@@ -1,0 +1,4 @@
+/home/simon/informatika/2kurs/lab/L5/minesweeper/build/CMakeFiles/minesweeper.dir
+/home/simon/informatika/2kurs/lab/L5/minesweeper/build/CMakeFiles/test_logic.dir
+/home/simon/informatika/2kurs/lab/L5/minesweeper/build/CMakeFiles/edit_cache.dir
+/home/simon/informatika/2kurs/lab/L5/minesweeper/build/CMakeFiles/rebuild_cache.dir
