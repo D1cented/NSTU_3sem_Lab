@@ -1,11 +1,3 @@
-# ============================================================================
-#  CMakeLists.txt — сборка игры «Сапёр» (альтернатива Makefile)
-#  Требования: CMake 3.10+, C++17, SFML 2.x
-#
-#  Сборка:
-#      mkdir build && cd build
-#      cmake .. && make
-# ============================================================================
 cmake_minimum_required(VERSION 3.10)
 project(minesweeper CXX)
 
@@ -30,7 +22,7 @@ add_executable(test_logic tests/test_logic.cpp ${CORE_SOURCES})
 target_link_libraries(test_logic sfml-graphics sfml-window sfml-system)
 
 # MSVC по умолчанию читает исходники не в UTF-8 — без флага /utf-8
-# русские строки в коде превратятся в «квадраты»
+
 if(MSVC)
     target_compile_options(minesweeper PRIVATE /utf-8)
     target_compile_options(test_logic PRIVATE /utf-8)
