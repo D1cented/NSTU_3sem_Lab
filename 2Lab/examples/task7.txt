@@ -1,0 +1,6 @@
+2 5
+SET 1 10
+SET 2 20
+GET 1
+SET 3 30
+GET 2
