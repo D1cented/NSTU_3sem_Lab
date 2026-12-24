@@ -1,0 +1,23 @@
+------------------------------------------------------------------------------
+                           GCC Code Coverage Report
+Directory: .
+------------------------------------------------------------------------------
+File                                       Lines    Exec  Cover   Missing
+------------------------------------------------------------------------------
+cpp/include/complete_binary_tree.h             1       1   100%
+cpp/include/database.h                         1       1   100%
+cpp/include/doubly_list.h                      1       1   100%
+cpp/include/queue.h                            1       1   100%
+cpp/include/singly_list.h                      1       1   100%
+cpp/include/stack.h                            1       1   100%
+cpp/src/array.cpp                            100      96    96%   56,59,82,141
+cpp/src/complete_binary_tree.cpp             148     144    97%   116,124,179,186
+cpp/src/database.cpp                         134     125    93%   46,53,56,68,76,90,100,142,153
+cpp/src/doubly_list.cpp                      182     177    97%   69,214-215,239,248
+cpp/src/hash_table.cpp                        69      66    95%   21,107,110
+cpp/src/queue.cpp                             16      14    87%   17-18
+cpp/src/singly_list.cpp                      176     171    97%   106,136,149,183,237
+cpp/src/stack.cpp                             16      14    87%   17-18
+------------------------------------------------------------------------------
+TOTAL                                        847     813    96%
+------------------------------------------------------------------------------

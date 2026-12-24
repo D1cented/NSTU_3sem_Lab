@@ -1,0 +1,44 @@
+{
+  "array": [
+    "alpha",
+    "two words",
+    ""
+  ],
+  "singly_list": [
+    "one",
+    "two",
+    "three"
+  ],
+  "doubly_list": [
+    "left",
+    "middle",
+    "right"
+  ],
+  "stack": [
+    "top",
+    "bottom"
+  ],
+  "queue": [
+    "first",
+    "second"
+  ],
+  "hash_table": [
+    {
+      "key": "city",
+      "value": "Novosibirsk"
+    },
+    {
+      "key": "name",
+      "value": "Semyon"
+    }
+  ],
+  "tree": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ]
+}
