@@ -1,0 +1,3 @@
+/home/simon/informatika/2kurs/git/6Lab/build/CMakeFiles/postal_app.dir
+/home/simon/informatika/2kurs/git/6Lab/build/CMakeFiles/edit_cache.dir
+/home/simon/informatika/2kurs/git/6Lab/build/CMakeFiles/rebuild_cache.dir

@@ -1,5 +1,4 @@
-// Лабораторная работа № 6 «Базы данных» (PostgreSQL + C++17, libpq)
-// Тема базы данных: «Почтовая служба» (postal_service)
+//  работа № 6 «Базы данных» : «Почтовая служба» (postal_service)
 #include <libpq-fe.h>
 
 #include <algorithm>
@@ -22,6 +21,7 @@ namespace {
 using PgConnPtr = std::unique_ptr<PGconn, decltype(&PQfinish)>;
 using PgResPtr = std::unique_ptr<PGresult, decltype(&PQclear)>;
 
+// Подключение к postgreSQL
 PgConnPtr connectDb(const std::string& conninfo) {
     PgConnPtr conn(PQconnectdb(conninfo.c_str()), &PQfinish);
     if (!conn || PQstatus(conn.get()) != CONNECTION_OK) {
@@ -40,7 +40,7 @@ std::size_t utf8DisplayWidth(const std::string& s) {
     }
     return count;
 }
-
+// Выравнивание через пробелы
 void printPadded(const std::string& s, std::size_t targetWidth) {
     std::cout << s;
     const std::size_t len = utf8DisplayWidth(s);
@@ -97,19 +97,19 @@ void printResultTable(PGresult* res) {
     printRule();
     std::cout << "Строк получено: " << rows << "\n\n";
 }
-
+// Обработка select
 void execSelect(PGconn* conn, const std::string& title, const std::string& sql) {
-    std::cout << "=== " << title << " ===\n";
+    std::cout << "### " << title << " ###\n";
     PgResPtr res(PQexec(conn, sql.c_str()), &PQclear);
     if (!res || PQresultStatus(res.get()) != PGRES_TUPLES_OK) {
         throw std::runtime_error("Ошибка SQL: " + std::string(PQerrorMessage(conn)));
     }
     printResultTable(res.get());
 }
-
+// Параметризованный запрос
 void execParameterizedTrack(PGconn* conn, const std::string& title,
                             const std::string& trackingNumber) {
-    std::cout << "=== " << title << " (параметр: " << trackingNumber << ") ===\n";
+    std::cout << "### " << title << " (параметр: " << trackingNumber << ") ###\n";
     const char* sql =
         "SELECT s.tracking_number, te.event_time, te.event_status, "
         "       po.city || ' (' || po.postal_code || ')' AS office, "
@@ -129,9 +129,9 @@ void execParameterizedTrack(PGconn* conn, const std::string& title,
     }
     printResultTable(res.get());
 }
-
+// Работа с транзакцией
 void execDmlTransaction(PGconn* conn) {
-    std::cout << "=== Запрос 10: Транзакция INSERT + UPDATE + SELECT + DELETE + ROLLBACK ===\n";
+    std::cout << "### Запрос 10: Транзакция INSERT + UPDATE + SELECT + DELETE + ROLLBACK ###\n";
     auto runCmd = [&](const char* sql) {
         PgResPtr r(PQexec(conn, sql), &PQclear);
         if (!r || PQresultStatus(r.get()) != PGRES_COMMAND_OK) {
@@ -191,7 +191,7 @@ void execDmlTransaction(PGconn* conn) {
     std::cout << "Запись event_id=" << insertedEventId
               << " удалена (DELETE), транзакция откатана (ROLLBACK) без изменения БД.\n\n";
 }
-
+// Маршрутизатор запросов
 void runQueryById(PGconn* conn, int id) {
     switch (id) {
         case 1:
@@ -300,7 +300,7 @@ int main(int argc, char** argv) {
     SetConsoleCP(CP_UTF8);
 #endif
 
-    std::string conninfo = "host=127.0.0.1 port=5432 dbname=postal_service user=postgres";
+    std::string conninfo = "host=127.0.0.1 port=5432 dbname=postal_service user=postal_app";
     if (const char* envConn = std::getenv("PG_CONNINFO")) {
         conninfo = envConn;
     }

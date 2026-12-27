@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/postal_app.dir/link.d CMakeFiles/postal_app.dir/main.cpp.o -o postal_app  /usr/lib/x86_64-linux-gnu/libpq.so
